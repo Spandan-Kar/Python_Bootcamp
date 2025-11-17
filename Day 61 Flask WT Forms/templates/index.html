@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Spandan's Registration Form</title>
+    <style>
+        *{
+            background-color: lightgreen;
+        }
+        .table-section{
+            border: 2px solid black;
+            border-radius: 5px;
+            padding: 20px;
+            display: inline-block;
+            font-size: 20px;
+            align-items: center;
+            background-color: lightblue;
+            text-align:center;
+            margin-left: 580px;
+            margin-top: 40px;
+        }
+
+        .anchor-button{
+            border: 5px solid black;
+            border-radius: 5px;
+            padding:2px;
+            display: inline-block;
+            margin: 10px;
+            font-size: 25px;
+            background-color:green;
+            color:white
+        }
+
+        .gender-options{
+            list-style: none;
+        }
+    </style>
+</head>
+<body>
+<h1>Spandan Kar's Registration Form</h1>
+
+{% for message in form.name.errors %}
+<div>{{message}}</div>
+{% endfor %}
+
+{% for message in form.phone_no.errors %}
+<div>{{message}}</div>
+{% endfor %}
+
+{% for message in form.password.errors %}
+<div>{{message}}</div>
+{% endfor %}
+
+<form action="http://localhost:5000/registration", method="post">
+    {{form.hidden_tag()}}
+
+    <div class="table-section">
+        <table>
+            <tr>
+                <td>{form.name.label}</td>
+                <td>{form.name}</td>
+            </tr>
+            <tr>
+                <td>{{form.password.label}}</td>
+                <td>{{form.password}}</td>
+            </tr>
+            <tr>
+                <td>{{form.phone_no.label}}</td>
+                <td>{{form.phone_no}}</td>
+            </tr>
+            <tr>
+                <td>Gender</td>
+                <td>{{form.gender(class="gender-options")}}</td>
+            </tr>
+            <tr>
+                <td>{{form.address.label}}</td>
+                <td>{{form.address}}</td>
+            </tr>
+            <tr>
+                <td>{{form.age.label}}</td>
+                <td>{{form.age}}</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>{{form.submit(class="anchor-button")}}</td>
+            </tr>
+        </table>
+    </div>
+</form>
+</body>
+</html>
